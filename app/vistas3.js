@@ -25,7 +25,7 @@ export function sala(v, cab, id) {
     sel = e; f.innerHTML = `<div class="cab"><div><h2>${esc(e.nombre)}</h2><p class="sub">${esc(e.modelo)} · ${esc(e.sitio)}</p></div>${pastilla(e.estado, EQ[e.estado])}</div><p style="margin-top:10px">${esc(e.que)}</p><dl>${e.datos.map((d) => `<dt>${esc(d[0])}</dt><dd>${esc(d[1])}<small>${TAG[d[2]]}</small></dd>`).join('')}</dl>${lista('A tener en cuenta', e.notas)}${lista('Qué preguntar o pedir al mantenedor', e.preguntar)}${fotos(e.fotos)}`;
     ponerFotos(f); caja.innerHTML = esquema(E, e.id, vivo);
   };
-  const ir = (x) => { const e = E.find((y) => y.id === x); if (e) { ficha(e); history.replaceState(null, '', '#/sala/' + x); } };
+  const ir = (x) => { const e = E.find((y) => y.id === x); if (e) { ficha(e); history.replaceState(null, '', '#/sala/' + x); dispatchEvent(new Event('ruta')); } };
   caja.onclick = (e) => { const g = e.target.closest('[data-e]'); if (g) ir(g.dataset.e); };
   caja.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('[data-e]'); if (g) { e.preventDefault(); ir(g.dataset.e); caja.querySelector(`[data-e="${g.dataset.e}"]`)?.focus(); } } };
   v.querySelector('.maquinas').onclick = (e) => { const b = e.target.closest('[data-e]'); if (b) { ir(b.dataset.e); f.scrollIntoView({ block: 'nearest' }); } };

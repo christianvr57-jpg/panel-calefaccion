@@ -1,4 +1,4 @@
-// Descarga y descifrado (PBKDF2-SHA256 + AES-256-GCM + gzip). La clave nunca sale del navegador.
+// Descarga y descifrado (AES-256-GCM + gzip). La clave va en el enlace, detrás de «~»: esa parte de la dirección no se envía a ningún servidor.
 import { ORIGEN } from './config.js';
 
 let clave = null;
@@ -11,10 +11,9 @@ async function bajar(nombre) {
 }
 export const indice = async () => (await bajar('indice.json')).json();
 
-export async function derivar(texto, ind) {
-  const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(texto), 'PBKDF2', false, ['deriveKey']);
-  clave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(ind.sal), iterations: ind.iteraciones }, m, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  return clave;
+/** Prepara la clave que trae el enlace (32 bytes en base64url). */
+export async function usar(texto) {
+  clave = await crypto.subtle.importKey('raw', b64(texto.replace(/-/g, '+').replace(/_/g, '/')), 'AES-GCM', false, ['decrypt']);
 }
 async function descifrar(nombre) {
   const b = new Uint8Array(await (await bajar(nombre)).arrayBuffer());
@@ -28,18 +27,4 @@ const fotos = new Map();
 export function foto(id) {
   if (!fotos.has(id)) fotos.set(id, descifrar(`foto-${id}.bin`).then((b) => URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }))));
   return fotos.get(id);
-}
-
-// Recordar: se guarda la clave derivada NO extraíble en IndexedDB (no la contraseña).
-const bd = () => new Promise((ok, mal) => {
-  const r = indexedDB.open('panel-calefaccion', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('clave');
-  r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error);
-});
-const pedir = async (modo, f) => { const d = await bd(); return new Promise((ok, mal) => { const r = f(d.transaction('clave', modo).objectStore('clave')); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); };
-export const recordar = (sal) => pedir('readwrite', (s) => s.put({ clave, sal }, 'k'));
-export const olvidar = () => pedir('readwrite', (s) => s.delete('k'));
-export async function recuperar(ind) {
-  try { const g = await pedir('readonly', (s) => s.get('k')); if (g?.sal === ind.sal) { clave = g.clave; return true; } } catch { /* sin IndexedDB: se pide la contraseña */ }
-  return false;
 }

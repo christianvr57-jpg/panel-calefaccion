@@ -30,12 +30,8 @@ table, .num, .kpi b { font-variant-numeric: tabular-nums; }
 
 /* entrada */
 .entrada { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-.entrada form { width: min(380px, 100%); background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 32px; display: grid; gap: 12px; }
+.entrada .caja { width: min(420px, 100%); background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 32px; display: grid; gap: 10px; }
 .entrada p { color: var(--tinta2); }
-.entrada label { font-weight: 600; margin-top: 8px; }
-.entrada .casilla { font-weight: 400; margin: 0; display: flex; gap: 8px; align-items: center; }
-.entrada input[type=password] { padding: 10px 12px; border: 1px solid var(--linea); border-radius: 8px; background: var(--carta2); }
-#aviso { color: var(--mal); min-height: 1.5em; }
 
 /* estructura */
 .panel { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; }

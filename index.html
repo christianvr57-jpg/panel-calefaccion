@@ -13,17 +13,10 @@
 </head>
 <body>
 <main id="entrada" class="entrada" hidden>
-  <form id="acceso" autocomplete="on">
-    <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#123440"/><path d="M9 8v16M16 8v16M23 8v16" stroke="#ff8a5c" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="caja">
     <h1>Panel de calefacción</h1>
-    <p>Los datos están cifrados. Escribe la contraseña para verlos.</p>
-    <input type="text" name="username" autocomplete="username" value="panel" hidden>
-    <label for="clave">Contraseña</label>
-    <input id="clave" type="password" name="password" autocomplete="current-password" required>
-    <label class="casilla"><input id="recordar" type="checkbox"> Recordar en este ordenador</label>
-    <button class="boton fuerte" type="submit">Entrar</button>
-    <p id="aviso" role="alert"></p>
-  </form>
+    <p id="aviso" role="status">Cargando…</p>
+  </div>
 </main>
 <div id="panel" class="panel" hidden>
   <nav id="menu" aria-label="Secciones"></nav>
