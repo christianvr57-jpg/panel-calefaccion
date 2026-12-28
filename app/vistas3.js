@@ -32,7 +32,7 @@ export function sala(v, cab, id) {
   ficha(sel);
 }
 
-const mem = () => JSON.parse(localStorage.getItem('comprobaciones') || '{}');
+const mem = () => { try { return JSON.parse(localStorage.getItem('comprobaciones') || '{}'); } catch { return {}; } };
 export function diagnostico(v, cab) {
   const { diagnostico: g, registro, incidencias } = D.base.contenido, c = criterio(), h = mem(), Q = { vecino: 'Lo puede hacer un vecino', mantenedor: 'Solo el mantenedor', comunidad: 'La comunidad' };
   cab('Diagnóstico', 'Qué falla, qué se ha descartado y qué hay que comprobar.');
